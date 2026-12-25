@@ -1,0 +1,31 @@
+id,topic,region,group,metric,value,low,high,unit,period,n,kind,source,ref,check,check_url,note
+col_delay,budget,world,Gen Z,Put off a big life step because of money,55,,,%,2026,,survey,Deloitte,1,not checked,,
+saving,budget,US,ages 18–29,Are saving money,66,,,%,2026,1133,survey,Bank of America,15,confirmed,https://www.investmentnews.com/retirement-planning/gen-z-is-cutting-spending-but-retirement-savings-are-still-constrained-by-living-costs-bofa/266648,
+paycheck,budget,US,ages 18–29,Live from paycheck to paycheck,42,,,%,2026,1133,survey,Bank of America,15,confirmed,https://www.investmentnews.com/retirement-planning/gen-z-is-cutting-spending-but-retirement-savings-are-still-constrained-by-living-costs-bofa/266648,
+loud,budget,US,ages 18–29,Openly turn down plans they cannot afford,42,,,%,2026,1133,survey,Bank of America,15,confirmed,https://www.investmentnews.com/retirement-planning/gen-z-is-cutting-spending-but-retirement-savings-are-still-constrained-by-living-costs-bofa/266648,
+bnpl,budget,US,Gen Z,"Use buy now, pay later",54,,,%,2026,,survey,JD Power,17,not checked,,
+emi_mmr,housing,India,households,"Home-loan EMI as a share of income, Mumbai",70,,,%,December 2026,,estimate,Knight Frank,13,updated,https://www.outlookmoney.com/amp/story/personal-finance/home-loan-rates-rise-but-six-cities-still-remain-within-affordability-limit-knight-frank,69% in H1 2026.
+emi_ncr,housing,India,households,"Home-loan EMI as a share of income, Delhi NCR",69,,,%,December 2026,,estimate,Knight Frank,13,updated,https://www.outlookmoney.com/amp/story/personal-finance/home-loan-rates-rise-but-six-cities-still-remain-within-affordability-limit-knight-frank,
+emi_ahm,housing,India,households,"Home-loan EMI as a share of income, Ahmedabad",23,,,%,H1 2026,,estimate,Knight Frank,12,confirmed,https://www.angelone.in/news/economy/ahmedabad-leads-home-affordability-rankings-as-mmr-and-ncr-remain-above-emi-threshold,
+housing_career,housing,India,Gen Z,Say housing cost affects career choices,76,,,%,2026,,survey,Deloitte India,2,confirmed,https://www.deloitte.com/content/dam/assets-zone1/in/en/docs/campaigns/2026/in-2026-genz-millennial-survey-country-report-india.pdf,
+first_buyers,housing,US,home buyers,Are buying their first home,21,,,%,2025,,survey,National Association of Realtors,7,confirmed,https://www.nar.realtor/press-releases/first-time-home-buyer-share-falls-to-historic-low-of-21-median-age-rises-to-40,
+first_age,housing,US,first-time buyers,Median age,40,,,years,2025,,survey,National Association of Realtors,7,confirmed,https://www.nar.realtor/press-releases/first-time-home-buyer-share-falls-to-historic-low-of-21-median-age-rises-to-40,Studies of mortgage records give 33 to 35.
+fo_loss,investing,India,individual traders,Lost money in futures and options,87.7,,,%,FY2026,,administrative,SEBI,6,confirmed,https://www.finnovate.in/learn/blog/sebi-fno-trader-losses-fy26-individual-derivatives,"Client data of the top 15 brokers, about 90% of individual traders."
+fo_loss_u30,investing,India,traders under 30,Lost money in futures and options,88.5,,,%,FY2026,,administrative,SEBI,6,confirmed,https://morungexpress.com/885-pc-of-traders-under-30-lost-money-in-fo-trading-in-fy26-sebi-study,
+fo_total,investing,India,individual traders,Total net loss in futures and options,91685,,,₹ crore,FY2026,,administrative,SEBI,6,confirmed,https://www.finnovate.in/learn/blog/sebi-fno-trader-losses-fy26-individual-derivatives,
+fo_mean,investing,India,individual traders,Average net result per trader,-1.17,,,₹ lakh,FY2026,,administrative,SEBI,6,confirmed,https://www.finnovate.in/learn/blog/sebi-fno-trader-losses-fy26-individual-derivatives,
+fo_expiry,investing,India,individual traders,Index-options turnover within a week of expiry,97,,,%,FY2026,5000,survey,SEBI,6,corrected,https://taxguru.in/?p=1072039,"From a second study of 5,000 sampled traders. A share of turnover, not of people."
+mf_aum,investing,India,all,Mutual fund assets,88.89,,,₹ lakh crore,November 2026,,administrative,AMFI,5,confirmed,https://www.equitybulls.com/news/380506,
+mf_aum_2021,investing,India,all,Mutual fund assets,31.43,,,₹ lakh crore,March 2021,,administrative,AMFI,5,not checked,,
+sip,investing,India,all,"Monthly SIP contributions, gross",31965,,,₹ crore,November 2026,,administrative,AMFI,5,confirmed,https://www.equitybulls.com/news/380506,
+repo,economy,India,all,RBI repo rate,6.0,,,%,4 December 2026,,administrative,RBI,,confirmed,https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64220,
+hh_debt,economy,India,households,Household debt as a share of GDP,47.8,,,%,December 2025,,administrative,RBI,,updated,https://deccanherald.com/opinion/the-limits-of-borrowed-growth-4082266,The survey text gave 45.5% for September 2025.
+nonhousing,economy,India,households,Non-housing retail loans in household debt,58.4,,,%,March 2026,,administrative,RBI,,confirmed,https://www.businesstoday.in/latest/economy/story/indias-household-debt-rises-to-45-5-of-gdp-non-housing-retail-loans-account-for-58-4-show-data-544604-2026-07-22,
+upi_count,economy,India,all,UPI payments,25.47,,,billion a month,late 2026,,administrative,NPCI figures as cited,21,not checked,,
+upi_value,economy,India,all,UPI payments,31.53,,,₹ lakh crore a month,late 2026,,administrative,NPCI figures as cited,21,not checked,,
+ai_daily,technology,world,Gen Z and Millennials,Use AI at work,74,,,%,2026,,survey,Deloitte,1,not checked,,
+scam_met,technology,world,adults,Met a scam in the past year,64,,,%,2026,58900,survey,Global Anti-Scam Alliance,45,corrected,https://ffnews.com/news/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam--25e9bc14,"The survey text said 75%, which is the figure of a separate report on Europe."
+scam_lost,technology,world,adults,Lost money to a scam,9,,,%,2026,58900,survey,Global Anti-Scam Alliance,45,confirmed,https://ffnews.com/news/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam--25e9bc14,
+cyber_cases,technology,India,all,Cybercrime complaints,28.15,,,lakh complaints,2025,,administrative,MHA/I4C as cited,46,not checked,,
+cyber_loss,technology,India,all,Money lost to cybercrime,22495,,,₹ crore,2025,,administrative,MHA/I4C as cited,46,not checked,,
+cyber_fir,technology,India,all,Complaints that became an FIR,55484,,,FIRs,2025,,administrative,MHA/I4C as cited,46,not checked,,
