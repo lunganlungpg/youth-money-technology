@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth money and technology 2026–2027</title>
+<style>
+:root{--bg:#fff;--panel:#f7f7f5;--ink:#191919;--muted:#5f5f5f;--line:#dcdcd8;--grid:#e7e7e7;--s1:#257de0;--s2:#e0601f;--s3:#009e7f;--grey:#9a9a9a}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a8a8a8;--line:#3b3b3b;--grid:#303030;--s1:#4b9cf2;--s2:#e06a2c;--s3:#10a585;--grey:#7d7d7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4em}h2{font-size:1.35rem;margin:2.2em 0 .3em;padding-top:.6em;border-top:1px solid var(--line)}
+p{max-width:46em;margin:.5em 0 1em}a{color:var(--s1)}nav{font:14px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;margin:1em 0}
+.demo{font:14px/1.45 system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.c{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:10px}
+label{display:flex;flex-direction:column;gap:2px;color:var(--muted);flex:1 1 150px;max-width:230px}
+output{color:var(--ink);font-variant-numeric:tabular-nums}input[type=range]{width:100%;min-height:28px;accent-color:var(--s1)}
+input[type=search],select{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:42px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font:12px system-ui,sans-serif;fill:var(--muted)}svg text.i{fill:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px;margin:8px 0}.stats b{display:block;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.stats span{color:var(--muted);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}.key i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle}
+.note{color:var(--muted);font-size:13px;margin:.6em 0 0;max-width:none}
+#list{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;border-top:1px solid var(--line)}
+#list li{display:grid;grid-template-columns:8.5em 1fr;gap:2px 14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+#list b{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}#list small{display:block;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>Youth money and technology 2026–2027</h1>
+<p>What published reports say about how young people save, borrow, invest and get cheated, and how far the numbers can be trusted. Search the figures, then try the loan and saving calculators.</p>
+<nav><a href="#figures">Figures</a><a href="#loan">Loan</a><a href="#save">Saving</a><a href="https://github.com/lunganlungpg/youth-money-technology/blob/main/docs/survey.md">Full text</a><a href="https://github.com/lunganlungpg/youth-money-technology">Code</a></nav>
+
+<section id="figures"><h2>1. The figures</h2>
+<div class="demo"><div class="c">
+<label>Search<input id="q" type="search" placeholder="for example: saving"></label>
+<label>Topic<select id="topic"></select></label><label>Place<select id="region"></select></label><label>Check<select id="check"></select></label></div>
+<p class="note" id="count" aria-live="polite"></p><ul id="list"></ul>
+<p class="note">Confirmed: another source gives the same figure. Corrected: the first version was wrong or misleading. Updated: a newer figure was found. Not checked: taken from the survey text as it is.</p></div></section>
+
+<section id="loan"><h2>2. What a home loan costs each month</h2>
+<div class="demo"><div class="c">
+<label>Loan <output id="l-l-o"></output><input id="l-l" type="range" min="5" max="200" step="1" value="50"></label>
+<label>Household income a month <output id="l-i-o"></output><input id="l-i" type="range" min="20" max="400" step="5" value="100"></label>
+<label>Interest rate <output id="l-r-o"></output><input id="l-r" type="range" min="6" max="14" step="0.05" value="9.25"></label>
+<label>Years <output id="l-y-o"></output><input id="l-y" type="range" min="5" max="30" value="20"></label></div>
+<div id="l"></div><div class="stats" id="l-s"></div>
+<p class="note">Knight Frank counts a home as affordable when the EMI is at most 50% of income. In December 2026 it was 70% in Mumbai and 69% in Delhi NCR, at an average loan rate of 9.25%.</p></div></section>
+
+<section id="save"><h2>3. What monthly saving can grow to</h2>
+<div class="demo"><div class="c">
+<label>Saved each month <output id="s-m-o"></output><input id="s-m" type="range" min="500" max="50000" step="500" value="5000"></label>
+<label>Return a year <output id="s-r-o"></output><input id="s-r" type="range" min="-5" max="15" step="0.5" value="8"></label>
+<label>Inflation a year <output id="s-f-o"></output><input id="s-f" type="range" min="0" max="10" step="0.5" value="6"></label>
+<label>Years <output id="s-y-o"></output><input id="s-y" type="range" min="1" max="40" value="20"></label></div>
+<div class="key"><span><i style="background:var(--s1)"></i>value</span><span><i style="background:var(--s3)"></i>value in today's rupees</span><span><i style="background:var(--grey)"></i>paid in</span></div>
+<div id="s"></div><div class="stats" id="s-s"></div>
+<p class="note">Real returns change every year and can be negative. A constant return is only a way to compare. This page is for learning and is not financial advice.</p></div></section>
+
+<script>
+const CLAIMS=/*claims*/[{"id": "col_delay", "topic": "budget", "region": "world", "group": "Gen Z", "metric": "Put off a big life step because of money", "value": 55.0, "unit": "%", "period": "2026", "source": "Deloitte", "check": "not checked"},
+{"id": "saving", "topic": "budget", "region": "US", "group": "ages 18–29", "metric": "Are saving money", "value": 66.0, "unit": "%", "period": "2026", "n": 1133.0, "source": "Bank of America", "check": "confirmed", "check_url": "https://www.investmentnews.com/retirement-planning/gen-z-is-cutting-spending-but-retirement-savings-are-still-constrained-by-living-costs-bofa/266648"},
+{"id": "paycheck", "topic": "budget", "region": "US", "group": "ages 18–29", "metric": "Live from paycheck to paycheck", "value": 42.0, "unit": "%", "period": "2026", "n": 1133.0, "source": "Bank of America", "check": "confirmed", "check_url": "https://www.investmentnews.com/retirement-planning/gen-z-is-cutting-spending-but-retirement-savings-are-still-constrained-by-living-costs-bofa/266648"},
+{"id": "loud", "topic": "budget", "region": "US", "group": "ages 18–29", "metric": "Openly turn down plans they cannot afford", "value": 42.0, "unit": "%", "period": "2026", "n": 1133.0, "source": "Bank of America", "check": "confirmed", "check_url": "https://www.investmentnews.com/retirement-planning/gen-z-is-cutting-spending-but-retirement-savings-are-still-constrained-by-living-costs-bofa/266648"},
+{"id": "bnpl", "topic": "budget", "region": "US", "group": "Gen Z", "metric": "Use buy now, pay later", "value": 54.0, "unit": "%", "period": "2026", "source": "JD Power", "check": "not checked"},
+{"id": "emi_mmr", "topic": "housing", "region": "India", "group": "households", "metric": "Home-loan EMI as a share of income, Mumbai", "value": 70.0, "unit": "%", "period": "December 2026", "source": "Knight Frank", "check": "updated", "check_url": "https://www.outlookmoney.com/amp/story/personal-finance/home-loan-rates-rise-but-six-cities-still-remain-within-affordability-limit-knight-frank", "note": "69% in H1 2026."},
+{"id": "emi_ncr", "topic": "housing", "region": "India", "group": "households", "metric": "Home-loan EMI as a share of income, Delhi NCR", "value": 69.0, "unit": "%", "period": "December 2026", "source": "Knight Frank", "check": "updated", "check_url": "https://www.outlookmoney.com/amp/story/personal-finance/home-loan-rates-rise-but-six-cities-still-remain-within-affordability-limit-knight-frank"},
+{"id": "emi_ahm", "topic": "housing", "region": "India", "group": "households", "metric": "Home-loan EMI as a share of income, Ahmedabad", "value": 23.0, "unit": "%", "period": "H1 2026", "source": "Knight Frank", "check": "confirmed", "check_url": "https://www.angelone.in/news/economy/ahmedabad-leads-home-affordability-rankings-as-mmr-and-ncr-remain-above-emi-threshold"},
+{"id": "housing_career", "topic": "housing", "region": "India", "group": "Gen Z", "metric": "Say housing cost affects career choices", "value": 76.0, "unit": "%", "period": "2026", "source": "Deloitte India", "check": "confirmed", "check_url": "https://www.deloitte.com/content/dam/assets-zone1/in/en/docs/campaigns/2026/in-2026-genz-millennial-survey-country-report-india.pdf"},
+{"id": "first_buyers", "topic": "housing", "region": "US", "group": "home buyers", "metric": "Are buying their first home", "value": 21.0, "unit": "%", "period": "2025", "source": "National Association of Realtors", "check": "confirmed", "check_url": "https://www.nar.realtor/press-releases/first-time-home-buyer-share-falls-to-historic-low-of-21-median-age-rises-to-40"},
+{"id": "first_age", "topic": "housing", "region": "US", "group": "first-time buyers", "metric": "Median age", "value": 40.0, "unit": "years", "period": "2025", "source": "National Association of Realtors", "check": "confirmed", "check_url": "https://www.nar.realtor/press-releases/first-time-home-buyer-share-falls-to-historic-low-of-21-median-age-rises-to-40", "note": "Studies of mortgage records give 33 to 35."},
+{"id": "fo_loss", "topic": "investing", "region": "India", "group": "individual traders", "metric": "Lost money in futures and options", "value": 87.7, "unit": "%", "period": "FY2026", "source": "SEBI", "check": "confirmed", "check_url": "https://www.finnovate.in/learn/blog/sebi-fno-trader-losses-fy26-individual-derivatives", "note": "Client data of the top 15 brokers, about 90% of individual traders."},
+{"id": "fo_loss_u30", "topic": "investing", "region": "India", "group": "traders under 30", "metric": "Lost money in futures and options", "value": 88.5, "unit": "%", "period": "FY2026", "source": "SEBI", "check": "confirmed", "check_url": "https://morungexpress.com/885-pc-of-traders-under-30-lost-money-in-fo-trading-in-fy26-sebi-study"},
+{"id": "fo_total", "topic": "investing", "region": "India", "group": "individual traders", "metric": "Total net loss in futures and options", "value": 91685.0, "unit": "₹ crore", "period": "FY2026", "source": "SEBI", "check": "confirmed", "check_url": "https://www.finnovate.in/learn/blog/sebi-fno-trader-losses-fy26-individual-derivatives"},
+{"id": "fo_mean", "topic": "investing", "region": "India", "group": "individual traders", "metric": "Average net result per trader", "value": -1.17, "unit": "₹ lakh", "period": "FY2026", "source": "SEBI", "check": "confirmed", "check_url": "https://www.finnovate.in/learn/blog/sebi-fno-trader-losses-fy26-individual-derivatives"},
+{"id": "fo_expiry", "topic": "investing", "region": "India", "group": "individual traders", "metric": "Index-options turnover within a week of expiry", "value": 97.0, "unit": "%", "period": "FY2026", "n": 5000.0, "source": "SEBI", "check": "corrected", "check_url": "https://taxguru.in/?p=1072039", "note": "From a second study of 5,000 sampled traders. A share of turnover, not of people."},
+{"id": "mf_aum", "topic": "investing", "region": "India", "group": "all", "metric": "Mutual fund assets", "value": 88.89, "unit": "₹ lakh crore", "period": "November 2026", "source": "AMFI", "check": "confirmed", "check_url": "https://www.equitybulls.com/news/380506"},
+{"id": "mf_aum_2021", "topic": "investing", "region": "India", "group": "all", "metric": "Mutual fund assets", "value": 31.43, "unit": "₹ lakh crore", "period": "March 2021", "source": "AMFI", "check": "not checked"},
+{"id": "sip", "topic": "investing", "region": "India", "group": "all", "metric": "Monthly SIP contributions, gross", "value": 31965.0, "unit": "₹ crore", "period": "November 2026", "source": "AMFI", "check": "confirmed", "check_url": "https://www.equitybulls.com/news/380506"},
+{"id": "repo", "topic": "economy", "region": "India", "group": "all", "metric": "RBI repo rate", "value": 6.0, "unit": "%", "period": "4 December 2026", "source": "RBI", "check": "confirmed", "check_url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64220"},
+{"id": "hh_debt", "topic": "economy", "region": "India", "group": "households", "metric": "Household debt as a share of GDP", "value": 47.8, "unit": "%", "period": "December 2025", "source": "RBI", "check": "updated", "check_url": "https://deccanherald.com/opinion/the-limits-of-borrowed-growth-4082266", "note": "The survey text gave 45.5% for September 2025."},
+{"id": "nonhousing", "topic": "economy", "region": "India", "group": "households", "metric": "Non-housing retail loans in household debt", "value": 58.4, "unit": "%", "period": "March 2026", "source": "RBI", "check": "confirmed", "check_url": "https://www.businesstoday.in/latest/economy/story/indias-household-debt-rises-to-45-5-of-gdp-non-housing-retail-loans-account-for-58-4-show-data-544604-2026-07-22"},
+{"id": "upi_count", "topic": "economy", "region": "India", "group": "all", "metric": "UPI payments", "value": 25.47, "unit": "billion a month", "period": "late 2026", "source": "NPCI figures as cited", "check": "not checked"},
+{"id": "upi_value", "topic": "economy", "region": "India", "group": "all", "metric": "UPI payments", "value": 31.53, "unit": "₹ lakh crore a month", "period": "late 2026", "source": "NPCI figures as cited", "check": "not checked"},
+{"id": "ai_daily", "topic": "technology", "region": "world", "group": "Gen Z and Millennials", "metric": "Use AI at work", "value": 74.0, "unit": "%", "period": "2026", "source": "Deloitte", "check": "not checked"},
+{"id": "scam_met", "topic": "technology", "region": "world", "group": "adults", "metric": "Met a scam in the past year", "value": 64.0, "unit": "%", "period": "2026", "n": 58900.0, "source": "Global Anti-Scam Alliance", "check": "corrected", "check_url": "https://ffnews.com/news/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam--25e9bc14", "note": "The survey text said 75%, which is the figure of a separate report on Europe."},
+{"id": "scam_lost", "topic": "technology", "region": "world", "group": "adults", "metric": "Lost money to a scam", "value": 9.0, "unit": "%", "period": "2026", "n": 58900.0, "source": "Global Anti-Scam Alliance", "check": "confirmed", "check_url": "https://ffnews.com/news/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam--25e9bc14"},
+{"id": "cyber_cases", "topic": "technology", "region": "India", "group": "all", "metric": "Cybercrime complaints", "value": 28.15, "unit": "lakh complaints", "period": "2025", "source": "MHA/I4C as cited", "check": "not checked"},
+{"id": "cyber_loss", "topic": "technology", "region": "India", "group": "all", "metric": "Money lost to cybercrime", "value": 22495.0, "unit": "₹ crore", "period": "2025", "source": "MHA/I4C as cited", "check": "not checked"},
+{"id": "cyber_fir", "topic": "technology", "region": "India", "group": "all", "metric": "Complaints that became an FIR", "value": 55484.0, "unit": "FIRs", "period": "2025", "source": "MHA/I4C as cited", "check": "not checked"}]/*end*/;
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),inr=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:0});
+const lakh=x=>x>=1e7?'₹'+fmt(x/1e7,2)+' crore':x>=1e5?'₹'+fmt(x/1e5,1)+' lakh':inr(x);
+/* mathematics, the same as in src */
+const dens=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function cdf(x){if(Math.abs(x)>3){let f=0;for(let k=200;k;k--)f=k/(Math.abs(x)+f);const t=dens(x)/(Math.abs(x)+f);return x>0?1-t:t}let t=x,s=x;for(let k=1;Math.abs(t)>1e-17;k++){t*=x*x/(2*k+1);s+=t}return .5+dens(x)*s}
+function quantile(p){let a=-40,b=40;for(let i=0;i<40;i++){const m=(a+b)/2;cdf(m)<p?a=m:b=m}let x=(a+b)/2;for(let i=0;i<3;i++)x-=(cdf(x)-p)/dens(x);return x}
+const Z=quantile(.975);
+function wilson(p,n,d=1){const m=n/d,c=(p+Z*Z/(2*m))/(1+Z*Z/m),h=Z*Math.sqrt(p*(1-p)/m+Z*Z/(4*m*m))/(1+Z*Z/m);return[Math.max(0,Math.min(p,c-h)),Math.min(1,Math.max(p,c+h))]}
+function emi(loan,rate,n){const r=rate/12;return r===0?loan/n:loan*r/(1-Math.pow(1+r,-n))}
+function sip(m,r,n){const g=Math.pow(1+r,1/12);return Math.abs(g-1)<1e-12?m*n:m*g*(Math.pow(g,n)-1)/(g-1)}
+/* charts */
+const css=v=>`var(--${v})`;
+function chart(el,o){const W=Math.max(320,Math.min(900,$(el).clientWidth||640)),H=o.h||260,L=o.left||56,R=14,T=12,B=40,x=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R),y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-T-B);
+let s='';for(const t of ticks(o.y,4))s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`;
+for(const t of ticks(o.x,W<480?4:7))s+=`<text x="${x(t)}" y="${H-B+16}" text-anchor="middle">${o.fx(t)}</text>`;
+s+=`<text x="${(L+W-R)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`;
+for(const l of o.lines)s+=`<polyline fill="none" stroke="${css(l.c)}" stroke-width="2" ${l.dash?'stroke-dasharray="5 4"':''} points="${l.p.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`;
+for(const d of o.dots||[])s+=`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="4.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`;
+$(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}">${s}<g class="tip"></g></svg>`;
+const svg=$(el).firstChild,tip=svg.lastChild,main=o.lines[0].p;
+const move=e=>{const b=svg.getBoundingClientRect(),v=o.x[0]+((e.clientX-b.left)*W/b.width-L)/(W-L-R)*(o.x[1]-o.x[0]);let k=0;main.forEach((p,i)=>{if(Math.abs(p[0]-v)<Math.abs(main[k][0]-v))k=i});
+const X=x(main[k][0]),txt=[o.tx(main[k][0]),...o.lines.filter(l=>l.n).map(l=>l.n+': '+o.fy(l.p[k][1],1))],w=Math.max(...txt.map(t=>t.length))*6.6+14,lx=X+w+10>W?X-w-8:X+8;
+tip.innerHTML=`<line x1="${X}" x2="${X}" y1="${T}" y2="${H-B}" stroke="var(--grey)"/><rect x="${lx}" y="${T}" width="${w}" height="${txt.length*16+8}" rx="4" fill="var(--bg)" stroke="var(--line)"/>`+txt.map((t,i)=>`<text class="i" x="${lx+7}" y="${T+17+16*i}">${t}</text>`).join('')};
+svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=()=>tip.innerHTML=''}
+function ticks([a,b],n){const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),s=[1,2,5,10].find(k=>k*p>=r)*p,o=[];for(let t=Math.ceil(a/s-1e-9)*s;t<=b+s*1e-9;t+=s)o.push(+t.toFixed(10));return o}
+const stats=(id,a)=>$(id).innerHTML=a.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+const range=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n)),val=id=>+$(id).value,out=(id,t)=>$(id+'-o').textContent=t;
+/* figures */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function amount(c){const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}).replace('-','−'),v=c.low!=null?n(c.low)+'–'+n(c.high):n(c.value);const m=c.unit.match(/^(US\$|₹)\s?(.*)$/);return c.unit==='%'?v+'%':m?(m[1]+v+' '+m[2]).trim():v+' '+c.unit}
+for(const k of['topic','region','check'])$(k).innerHTML='<option value="">all</option>'+[...new Set(CLAIMS.map(c=>c[k]))].map(v=>`<option>${esc(v)}</option>`).join('');
+function list(){const q=$('q').value.toLowerCase().trim(),r=CLAIMS.filter(c=>['topic','region','check'].every(k=>!$(k).value||c[k]===$(k).value)&&(!q||[c.metric,c.group,c.source,c.topic,c.region,c.note].join(' ').toLowerCase().includes(q)));
+$('count').textContent=r.length+' of '+CLAIMS.length+' figures';
+$('list').innerHTML=r.map(c=>{let ci='';if(c.unit==='%'&&c.n&&c.id!=='fo_expiry'){const w=wilson(c.value/100,c.n);ci=` (95% interval ${fmt(100*w[0])}–${fmt(100*w[1])}%)`}
+return`<li><b>${esc(amount(c))}</b><div>${esc(c.metric)}<small>${esc(c.region)}, ${esc(c.group)}, ${esc(c.period)}. ${esc(c.source)}${c.n?', '+fmt(c.n)+' in the sample'+ci:''}</small><small>${c.check_url?`<a href="${esc(c.check_url)}">${c.check}</a>`:c.check}${c.note?'. '+esc(c.note):''}</small></div></li>`}).join('')||'<li>No figure matches. Try a shorter word.</li>'}
+['q','topic','region','check'].forEach(i=>$(i).oninput=list);
+/* loan */
+function loan(){const L=val('l-l')*1e5,I=val('l-i')*1e3,r=val('l-r')/100,n=val('l-y')*12,e=emi(L,r,n);out('l-l',lakh(L));out('l-i',inr(I));out('l-r',fmt(100*r,2)+'%');out('l-y',n/12);
+chart('l',{x:[0,n/12],y:[0,L/1e5*1.02],fx:v=>v,fy:(v,k)=>fmt(v,k?1:0),tx:v=>'After '+fmt(v,1)+' years',xl:'Years, loan still owed in ₹ lakh',alt:'Loan still owed over time',h:220,lines:[{c:'s1',n:'owed',p:range(60,s=>{const k=Math.round(s*n),i=r/12;return[k/12,Math.max(0,(L*(1+i)**k-e*((1+i)**k-1)/i)/1e5)]})}]});
+stats('l-s',[[inr(e),'EMI a month'],[fmt(100*e/I)+'%',e/I>.5?'of income, above the 50% limit':'of income, within the 50% limit'],[lakh(e*n-L),'interest in total'],[lakh(.5*I/emi(1,r,n)),'largest loan at 50% of income']])}
+/* saving */
+function save(){const m=val('s-m'),r=val('s-r')/100,f=val('s-f')/100,Y=val('s-y');out('s-m',inr(m));out('s-r',fmt(100*r,1).replace('-','−')+'%');out('s-f',fmt(100*f,1)+'%');out('s-y',Y);
+const V=range(80,s=>[Y*s,sip(m,r,12*Y*s)/1e5]),real=V.map(([t,v])=>[t,v/(1+f)**t]),paid=V.map(([t])=>[t,12*t*m/1e5]);
+chart('s',{x:[0,Y],y:[0,1.05*Math.max(V[80][1],paid[80][1])],fx:v=>v,fy:(v,k)=>fmt(v,k||V[80][1]<4?1:0),tx:v=>'After '+fmt(v,1)+' years',xl:'Years, amounts in ₹ lakh',alt:'Value of monthly saving over time',lines:[{c:'s1',n:'value',p:V},{c:'s3',n:"today's rupees",p:real},{c:'grey',n:'paid in',p:paid}]});
+stats('s-s',[[lakh(V[80][1]*1e5),'value after '+Y+(Y===1?' year':' years')],[lakh(real[80][1]*1e5),"in today's rupees"],[lakh(paid[80][1]*1e5),'paid in']])}
+const demos={l:loan,s:save};
+for(const k in demos)document.querySelectorAll(`[id^="${k}-"][type=range]`).forEach(e=>e.oninput=demos[k]);
+const all=()=>Object.values(demos).forEach(f=>f());list();all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all()}});
+</script>
+</main></body></html>
