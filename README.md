@@ -25,7 +25,7 @@ Of the 30 figures in [`data/claims.csv`](data/claims.csv), 16 were confirmed, 2 
 - **[Text](docs/survey.md)**: the full text with 52 sources
 - **[Methods](docs/methods.md)**: the mathematics, step by step
 - **[Corrections](docs/corrections.md)**: what was changed and why
-- **[Interactive page](docs/index.html)**: search the figures and try the two calculators (download the file and open it in a browser)
+- **[Interactive page](https://lunganlungpg.github.io/youth-money-technology/)**: search the figures and try the two calculators
 
 ## Use the code
 
